@@ -16,15 +16,14 @@ RUN apt-get update && \
     apt-get update && \
     DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
         vim \
-        minicom \
         curl \
         make \
         python3.8 \
         libpython3.8 \
         python3-pygments \
         tar \
-        udev \
         unzip \
+        udev \
         usbutils \
         clangd && \
         cmake-format && \
@@ -34,30 +33,33 @@ RUN apt-get update && \
 # Setup dir for packages installation
 WORKDIR /tmp
 
-# ninja
-RUN wget https://github.com/ninja-build/ninja/releases/latest/download/ninja-linux.zip && \
+#- CMake arg-----------------------------------------------------------------------
+ARG CMAKE_VERSION=4.4.2
+ARG CMAKE_URL="https://github.com/Kitware/CMake/releases/download/v$CMAKE_VERSION/cmake-$CMAKE_VERSION-linux-x86_64.tar.gz"
+ARG CMAKE_HASH="3ada9a3f5d8a85413579bdd0ea6aa8e8da86efdd6d15c91a1afa517f2021956c"
+
+
+# codex-cli cc-switch-cli ninja yazi
+RUN curl -fsSL https://chatgpt.com/codex/install.sh | sh \
+    \
+    curl -fsSL https://github.com/SaladDay/cc-switch-cli/releases/latest/download/install.sh | bash\
+    \
+    wget https://github.com/ninja-build/ninja/releases/latest/download/ninja-linux.zip && \
     unzip ninja-linux.zip && \
     mv ninja /usr/local/bin/ && \
     chmod +x /usr/local/bin/ninja && \
-    rm -f ninja-linux.zip
-
-# yazi
-RUN curl -fsSL https://yazi-rs.github.io/builds/yazi-keyring.gpg | \
+    rm -f ninja-linux.zip \
+    \
+    curl -fsSL https://yazi-rs.github.io/builds/yazi-keyring.gpg | \
     sudo tee /usr/share/keyrings/yazi-keyring.gpg >/dev/null && \
     echo 'deb [signed-by=/usr/share/keyrings/yazi-keyring.gpg] https://yazi-rs.github.io/builds/ stable main' | sudo tee /etc/apt/sources.list.d/yazi.list >/dev/null && \
     apt-get update && \
     DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
     yazi && \
     apt-get clean && \
-    rm -rf /var/lib/apt/lists/* /var/cache/apt/*
-
-#- CMake -----------------------------------------------------------------------
-ARG CMAKE_VERSION=4.4.2
-ARG CMAKE_URL="https://github.com/Kitware/CMake/releases/download/v$CMAKE_VERSION/cmake-$CMAKE_VERSION-linux-x86_64.tar.gz"
-ARG CMAKE_HASH="3ada9a3f5d8a85413579bdd0ea6aa8e8da86efdd6d15c91a1afa517f2021956c"
-
-# Download and install package
-RUN curl -sLO ${CMAKE_URL} && \
+    rm -rf /var/lib/apt/lists/* /var/cache/apt/* \
+    \
+    curl -sLO ${CMAKE_URL} && \
     echo "${CMAKE_HASH} $(basename ${CMAKE_URL})" | sha256sum -c - && \
     tar -xf $(basename "${CMAKE_URL}") -C /usr --strip-components=1 && \
     rm $(basename "${CMAKE_URL}")
