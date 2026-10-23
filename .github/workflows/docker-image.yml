@@ -40,6 +40,8 @@ jobs:
 
       - name: Build and export Docker image
         uses: docker/build-push-action@v7
+        env:
+          BUILDKIT_PROGRESS: plain
         with:
           context: .
           file: ./Dockerfile
