@@ -56,7 +56,7 @@
         ],
         "VsCodeTaskButtons.tasks": [
           {
-            "label": "$(play) Build",
+            "label": "$(play) Build All",
             "task": "Build",
             "tooltip": "Build project"
           },
@@ -64,11 +64,16 @@
             "label": "$(play) Flash",
             "task": "Flash",
             "tooltip": "Flash firmware"
+          },
+          {
+            "label": "$(play) Reset",
+            "task": "Reset",
+            "tooltip": "Reset device"
           }
         ]
       },
       "extensions": [
-        "mhutchie.git-graph",
+        "neophack.git-graph-rs",
         "ms-vscode.cpptools",
         "llvm-vs-code-extensions.vscode-clangd",
         "ms-vscode.cmake-tools",

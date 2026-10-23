@@ -100,10 +100,18 @@ For CMake projects:
             "flash",
             "build/CH585D.elf"
           ],
-          "group": {
-            "kind": "build",
-            "isDefault": true
-          },
+          "presentation": {
+            "echo": true,
+            "reveal": "always"
+          }
+        },
+        {
+          "label": "Reset",
+          "type": "shell",
+          "command": "wlink",
+          "args": [
+            "reset"
+          ],
           "presentation": {
             "echo": true,
             "reveal": "always"
