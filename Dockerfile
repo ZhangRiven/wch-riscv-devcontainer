@@ -25,8 +25,9 @@ RUN apt-get update && \
         unzip \
         udev \
         usbutils \
-        clangd && \
-        cmake-format && \
+        clangd \
+        cmake-format \
+    && \
     apt-get clean && \
     rm -rf /var/lib/apt/lists/* /var/cache/apt/*
 
