@@ -52,8 +52,8 @@ RUN curl -fsSL https://chatgpt.com/codex/install.sh | sh && \
     rm -f ninja-linux.zip && \
     \
     curl -fsSL https://yazi-rs.github.io/builds/yazi-keyring.gpg | && \
-    sudo tee /usr/share/keyrings/yazi-keyring.gpg >/dev/null && \
-    echo 'deb [signed-by=/usr/share/keyrings/yazi-keyring.gpg] https://yazi-rs.github.io/builds/ stable main' | sudo tee /etc/apt/sources.list.d/yazi.list >/dev/null && \
+    tee /usr/share/keyrings/yazi-keyring.gpg >/dev/null && \
+    echo 'deb [signed-by=/usr/share/keyrings/yazi-keyring.gpg] https://yazi-rs.github.io/builds/ stable main' | tee /etc/apt/sources.list.d/yazi.list >/dev/null && \
     apt-get update && \
     DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
     yazi && \
