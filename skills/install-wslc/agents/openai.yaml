@@ -1,0 +1,3 @@
+interface:
+  display_name: "安装 WSL 容器工具 wslc"
+  short_description: "在 Windows 安装或更新 wslc，诊断虚拟化问题并验证容器可运行"
