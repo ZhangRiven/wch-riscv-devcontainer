@@ -32,7 +32,7 @@ jobs:
         id: meta
         uses: docker/metadata-action@v6
         with:
-          images: local/riscv32-wch-gcc-devcontainer
+          images: local/wch-riscv-devcontainer
           tags: |
             type=ref,event=branch
             type=ref,event=pr

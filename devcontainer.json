@@ -5,7 +5,7 @@
     "dockerfile": "Dockerfile"
   },*/
   // Pull and use pre-built image from Docker Hub
-  "image": "local/riscv32-wch-gcc-devcontainer:master",
+  "image": "local/wch-riscv-devcontainer:master",
   // Privileged container in order to access /dev
   "privileged": true,
   // Mount USB devices (debug probes, UART interfaces, ...)

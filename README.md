@@ -1,5 +1,5 @@
 # wch-riscv-devcontainer
-[![License](https://img.shields.io/github/license/islandcontroller/wch-riscv-devcontainer)](LICENSE) [![GitHub](https://shields.io/badge/github-islandcontroller%2Fwch--riscv--devcontainer-black?logo=github)](https://github.com/islandcontroller/wch-riscv-devcontainer) [![Docker Hub](https://shields.io/badge/docker-islandc%2Fwch--riscv--devcontainer-blue?logo=docker)](https://hub.docker.com/r/islandc/wch-riscv-devcontainer) ![Docker Image Version (latest semver)](https://img.shields.io/docker/v/islandc/wch-riscv-devcontainer?sort=semver) [![GitHub](https://shields.io/badge/github-ZhangRiven%2Friscv32--wch--gcc--devcontainer-black?logo=github)](https://github.com/ZhangRiven/riscv32-wch-gcc-devcontainer)
+[![License](https://img.shields.io/github/license/islandcontroller/wch-riscv-devcontainer)](LICENSE) [![GitHub](https://shields.io/badge/github-islandcontroller%2Fwch--riscv--devcontainer-black?logo=github)](https://github.com/islandcontroller/wch-riscv-devcontainer) [![Docker Hub](https://shields.io/badge/docker-islandc%2Fwch--riscv--devcontainer-blue?logo=docker)](https://hub.docker.com/r/islandc/wch-riscv-devcontainer) ![Docker Image Version (latest semver)](https://img.shields.io/docker/v/islandc/wch-riscv-devcontainer?sort=semver) [![GitHub](https://shields.io/badge/github-ZhangRiven%2Friscv32--wch--gcc--devcontainer-black?logo=github)](https://github.com/ZhangRiven/wch-riscv-devcontainer)
 
 *WCH-IC RISC-V development and debugging environment inside a VSCode devcontainer.*
 
@@ -271,7 +271,7 @@ If you need to build the image locally instead of using the CI artifact:
 
 ```sh
 podman build \
-  -t riven/riscv32-wch-gcc-devcontainer:latest \
+  -t riven/wch-riscv-devcontainer:latest \
   -f Dockerfile \
   .
 ```
@@ -280,7 +280,7 @@ Or with Docker:
 
 ```sh
 docker build \
-  -t riven/riscv32-wch-gcc-devcontainer:latest \
+  -t riven/wch-riscv-devcontainer:latest \
   -f Dockerfile \
   .
 ```
