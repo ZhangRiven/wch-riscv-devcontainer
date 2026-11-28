@@ -40,12 +40,8 @@ ARG CMAKE_URL="https://github.com/Kitware/CMake/releases/download/v$CMAKE_VERSIO
 ARG CMAKE_HASH="3ada9a3f5d8a85413579bdd0ea6aa8e8da86efdd6d15c91a1afa517f2021956c"
 
 
-# codex-cli cc-switch-cli ninja yazi
-RUN curl -fsSL https://chatgpt.com/codex/install.sh | sh && \
-    \
-    curl -fsSL https://github.com/SaladDay/cc-switch-cli/releases/latest/download/install.sh | bash && \
-    \
-    wget https://github.com/ninja-build/ninja/releases/latest/download/ninja-linux.zip && \
+# ninja yazi
+RUN wget https://github.com/ninja-build/ninja/releases/latest/download/ninja-linux.zip && \
     unzip ninja-linux.zip && \
     mv ninja /usr/local/bin/ && \
     chmod +x /usr/local/bin/ninja && \
